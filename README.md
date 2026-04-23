@@ -22,13 +22,13 @@
 
 ## Скриншоты
 
-| Плитки (с иерархией подзадач) | Список | Граф (zoom + pan) |
-|---|---|---|
+| Плитки (с иерархией подзадач)       | Список                              | Граф (zoom + pan)                       |
+| ----------------------------------- | ----------------------------------- | --------------------------------------- |
 | ![Tile view](docs/screens/tile.png) | ![List view](docs/screens/list.png) | ![Canvas view](docs/screens/canvas.png) |
 
-| Детали задачи (drawer + комментарии) | Сводка нагрузки (ИИ) | Тёмная тема |
-|---|---|---|
-| ![Drawer](docs/screens/drawer.png) | ![Workload](docs/screens/workload.png) | ![Dark](docs/screens/dark.png) |
+| Детали задачи (drawer + комментарии) | Сводка нагрузки (ИИ)                   | Тёмная тема                    |
+| ------------------------------------ | -------------------------------------- | ------------------------------ |
+| ![Drawer](docs/screens/drawer.png)   | ![Workload](docs/screens/workload.png) | ![Dark](docs/screens/dark.png) |
 
 > Чтобы добавить скриншоты: создайте папку `docs/screens/`, сделайте снимки экрана и сохраните их с именами выше.
 
@@ -38,19 +38,19 @@
 
 ### Обязательные требования ✅
 
-| ID | Функция | Статус |
-|---|---|---|
-| US-1 | **CRUD задач** — название, описание, приоритет (LOW/MEDIUM/HIGH), статус (PENDING/IN_PROGRESS/DONE), срок выполнения, время создания | ✅ |
-| US-2 | **Фильтрация и поиск** — по статусу, приоритету, полнотекстовый поиск; фильтры комбинируются; логика на стороне сервера | ✅ |
+| ID   | Функция                                                                                                                              | Статус |
+| ---- | ------------------------------------------------------------------------------------------------------------------------------------ | ------ |
+| US-1 | **CRUD задач** — название, описание, приоритет (LOW/MEDIUM/HIGH), статус (PENDING/IN_PROGRESS/DONE), срок выполнения, время создания | ✅     |
+| US-2 | **Фильтрация и поиск** — по статусу, приоритету, полнотекстовый поиск; фильтры комбинируются; логика на стороне сервера              | ✅     |
 
 ### LLM-функции (все реализованы) ✅
 
-| ID | Функция | Описание |
-|---|---|---|
-| US-3 | **Умная категоризация** | LLM предлагает категорию/тег → принять или отклонить |
-| US-4 | **Декомпозиция задачи** | LLM разбивает на 3–7 подзадач → редактировать и применить |
-| US-5 | **Предложение приоритета** | LLM рекомендует приоритет с учётом описания и срока |
-| US-6 | **Сводка нагрузки** | ИИ-сводка на языке интерфейса с точной статистикой |
+| ID   | Функция                    | Описание                                                  |
+| ---- | -------------------------- | --------------------------------------------------------- |
+| US-3 | **Умная категоризация**    | LLM предлагает категорию/тег → принять или отклонить      |
+| US-4 | **Декомпозиция задачи**    | LLM разбивает на 3–7 подзадач → редактировать и применить |
+| US-5 | **Предложение приоритета** | LLM рекомендует приоритет с учётом описания и срока       |
+| US-6 | **Сводка нагрузки**        | ИИ-сводка на языке интерфейса с точной статистикой        |
 
 ### Дополнительный функционал (сверх задания)
 
@@ -101,34 +101,34 @@ task-manager/
 
 ### Ключевые архитектурные решения
 
-| Аспект | Решение |
-|---|---|
-| **Разделение слоёв** | Route → Service → Repository — каждый слой независим и тестируем |
-| **Версионирование API** | Все маршруты под префиксом `/api/v1/` |
-| **ORM и схема** | Prisma с `db push`; модели `Task` (self-referential `parentId`) и `Comment` |
-| **Обработка ошибок** | `AppError` на бэкенде, структурированный JSON; глобальный axios-перехватчик + toast на фронте |
-| **Надёжность LLM** | `response_format: json_object`, явная валидация, graceful degradation |
-| **Состояние** | TanStack Query — кэш, инвалидация, оптимистичные обновления |
-| **i18n** | Кастомный Context без внешних библиотек; переключение без перезагрузки |
-| **Иерархия** | Авто-создание `parentId` при AI Decompose; отражается в Граф-вью мгновенно |
+| Аспект                  | Решение                                                                                       |
+| ----------------------- | --------------------------------------------------------------------------------------------- |
+| **Разделение слоёв**    | Route → Service → Repository — каждый слой независим и тестируем                              |
+| **Версионирование API** | Все маршруты под префиксом `/api/v1/`                                                         |
+| **ORM и схема**         | Prisma с `db push`; модели `Task` (self-referential `parentId`) и `Comment`                   |
+| **Обработка ошибок**    | `AppError` на бэкенде, структурированный JSON; глобальный axios-перехватчик + toast на фронте |
+| **Надёжность LLM**      | `response_format: json_object`, явная валидация, graceful degradation                         |
+| **Состояние**           | TanStack Query — кэш, инвалидация, оптимистичные обновления                                   |
+| **i18n**                | Кастомный Context без внешних библиотек; переключение без перезагрузки                        |
+| **Иерархия**            | Авто-создание `parentId` при AI Decompose; отражается в Граф-вью мгновенно                    |
 
 ---
 
 ## Стек технологий
 
-| Слой | Технология | Назначение |
-|---|---|---|
-| **Runtime** | Node.js 20 LTS | Серверный JavaScript |
-| **Backend framework** | Express 4 + TypeScript | REST API, middleware |
-| **ORM** | Prisma 5 | Типобезопасный доступ к БД, auto-migrations |
-| **Database** | PostgreSQL 16 | Хранение задач, иерархии, комментариев |
-| **Frontend** | React 18 + TypeScript | SPA, компонентная архитектура |
-| **Bundler** | Vite 5 | Dev-server, HMR, production build |
-| **CSS** | Tailwind CSS 3 | Utility-first, dark mode class-strategy |
-| **HTTP client** | Axios | Типизированные запросы, интерцепторы |
-| **Server state** | TanStack Query v5 | Кэш, инвалидация, loading states |
-| **LLM** | Groq API (llama-3.3-70b) | Категоризация, декомпозиция, приоритет, сводка |
-| **Контейнеризация** | Docker + Docker Compose | Единая команда запуска всех сервисов |
+| Слой                  | Технология               | Назначение                                     |
+| --------------------- | ------------------------ | ---------------------------------------------- |
+| **Runtime**           | Node.js 20 LTS           | Серверный JavaScript                           |
+| **Backend framework** | Express 4 + TypeScript   | REST API, middleware                           |
+| **ORM**               | Prisma 5                 | Типобезопасный доступ к БД, auto-migrations    |
+| **Database**          | PostgreSQL 16            | Хранение задач, иерархии, комментариев         |
+| **Frontend**          | React 18 + TypeScript    | SPA, компонентная архитектура                  |
+| **Bundler**           | Vite 5                   | Dev-server, HMR, production build              |
+| **CSS**               | Tailwind CSS 3           | Utility-first, dark mode class-strategy        |
+| **HTTP client**       | Axios                    | Типизированные запросы, интерцепторы           |
+| **Server state**      | TanStack Query v5        | Кэш, инвалидация, loading states               |
+| **LLM**               | Groq API (llama-3.3-70b) | Категоризация, декомпозиция, приоритет, сводка |
+| **Контейнеризация**   | Docker + Docker Compose  | Единая команда запуска всех сервисов           |
 
 ---
 
@@ -137,8 +137,8 @@ task-manager/
 **Шаг 1. Клонировать репозиторий**
 
 ```bash
-git clone https://github.com/<your-username>/task-manager.git
-cd task-manager
+git clone https://github.com/TimurIsrafilov/intelligent-task-manager.git
+cd intelligent-task-manager
 ```
 
 **Шаг 2. Создать `.env` из шаблона**
@@ -161,10 +161,10 @@ OPENAI_API_KEY=gsk_ваш_ключ_здесь   # console.groq.com — бесп�
 docker compose up --build
 ```
 
-| Сервис | URL |
-|---|---|
-| Приложение | http://localhost:5173 |
-| API | http://localhost:3001 |
+| Сервис       | URL                          |
+| ------------ | ---------------------------- |
+| Приложение   | http://localhost:5173        |
+| API          | http://localhost:3001        |
 | Health check | http://localhost:3001/health |
 
 ---
@@ -190,6 +190,7 @@ npm run dev                     # http://localhost:3001
 ```
 
 > Переменные для локального запуска в `backend/.env`:
+>
 > ```env
 > DATABASE_URL="postgresql://postgres:postgres@localhost:5432/taskmanager"
 > PORT=3001
@@ -212,23 +213,23 @@ npm run dev                     # http://localhost:5173
 
 ## API Reference
 
-| Метод | Эндпоинт | Описание |
-|---|---|---|
-| `GET` | `/api/v1/tasks` | Список задач (`status`, `priority`, `search`, `dueBefore`, `dueAfter`) |
-| `GET` | `/api/v1/tasks/:id` | Задача с подзадачами и комментариями |
-| `POST` | `/api/v1/tasks` | Создать задачу |
-| `PATCH` | `/api/v1/tasks/:id` | Обновить задачу |
-| `DELETE` | `/api/v1/tasks/:id` | Удалить задачу |
-| `GET` | `/api/v1/tasks/:id/comments` | Комментарии задачи |
-| `POST` | `/api/v1/tasks/:id/comments` | Добавить комментарий |
-| `DELETE` | `/api/v1/tasks/:id/comments/:cid` | Удалить комментарий |
-| `POST` | `/api/v1/llm/categorize/:id` | ИИ: предложить категорию |
-| `POST` | `/api/v1/llm/categorize/:id/apply` | Применить категорию |
-| `POST` | `/api/v1/llm/decompose/:id` | ИИ: предложить подзадачи |
-| `POST` | `/api/v1/llm/decompose/:id/apply` | Создать подзадачи (с `parentId`) |
-| `POST` | `/api/v1/llm/priority/:id` | ИИ: предложить приоритет |
-| `POST` | `/api/v1/llm/priority/:id/apply` | Применить приоритет |
-| `GET` | `/api/v1/llm/workload-summary?lang=ru` | ИИ: сводка нагрузки (en/ru) |
+| Метод    | Эндпоинт                               | Описание                                                               |
+| -------- | -------------------------------------- | ---------------------------------------------------------------------- |
+| `GET`    | `/api/v1/tasks`                        | Список задач (`status`, `priority`, `search`, `dueBefore`, `dueAfter`) |
+| `GET`    | `/api/v1/tasks/:id`                    | Задача с подзадачами и комментариями                                   |
+| `POST`   | `/api/v1/tasks`                        | Создать задачу                                                         |
+| `PATCH`  | `/api/v1/tasks/:id`                    | Обновить задачу                                                        |
+| `DELETE` | `/api/v1/tasks/:id`                    | Удалить задачу                                                         |
+| `GET`    | `/api/v1/tasks/:id/comments`           | Комментарии задачи                                                     |
+| `POST`   | `/api/v1/tasks/:id/comments`           | Добавить комментарий                                                   |
+| `DELETE` | `/api/v1/tasks/:id/comments/:cid`      | Удалить комментарий                                                    |
+| `POST`   | `/api/v1/llm/categorize/:id`           | ИИ: предложить категорию                                               |
+| `POST`   | `/api/v1/llm/categorize/:id/apply`     | Применить категорию                                                    |
+| `POST`   | `/api/v1/llm/decompose/:id`            | ИИ: предложить подзадачи                                               |
+| `POST`   | `/api/v1/llm/decompose/:id/apply`      | Создать подзадачи (с `parentId`)                                       |
+| `POST`   | `/api/v1/llm/priority/:id`             | ИИ: предложить приоритет                                               |
+| `POST`   | `/api/v1/llm/priority/:id/apply`       | Применить приоритет                                                    |
+| `GET`    | `/api/v1/llm/workload-summary?lang=ru` | ИИ: сводка нагрузки (en/ru)                                            |
 
 ---
 
@@ -266,20 +267,20 @@ Tests  22 passed (22)
 
 ### Что покрыто
 
-| Слой | Группа | Тестов |
-|---|---|---|
-| **Backend** | `POST /tasks` — создание, валидация | 5 |
-| **Backend** | `GET /tasks` — список, фильтры по status/priority/search | 5 |
-| **Backend** | `GET /tasks/:id` — детали, 404 | 2 |
-| **Backend** | `PATCH /tasks/:id` — title, status, priority, dueDate, null-clear, 422 | 7 |
-| **Backend** | Comments — добавление, список, валидация | 3 |
-| **Backend** | `DELETE /tasks/:id` — 204 + 404 | 2 |
-| **Backend** | `GET /health` | 1 |
-| **Frontend** | `formatDate()` — null, ISO, date-only | 3 |
-| **Frontend** | `isOverdue()` — null, DONE, прошлое, будущее | 4 |
-| **Frontend** | `PRIORITY_LABELS`, `STATUS_LABELS` — полнота | 2 |
-| **Frontend** | `PRIORITY_COLORS`, `STATUS_COLORS` — цветовые классы | 5 |
-| **Frontend** | `<TaskCard />` — рендер, click-события, overdue-стили | 8 |
+| Слой         | Группа                                                                 | Тестов |
+| ------------ | ---------------------------------------------------------------------- | ------ |
+| **Backend**  | `POST /tasks` — создание, валидация                                    | 5      |
+| **Backend**  | `GET /tasks` — список, фильтры по status/priority/search               | 5      |
+| **Backend**  | `GET /tasks/:id` — детали, 404                                         | 2      |
+| **Backend**  | `PATCH /tasks/:id` — title, status, priority, dueDate, null-clear, 422 | 7      |
+| **Backend**  | Comments — добавление, список, валидация                               | 3      |
+| **Backend**  | `DELETE /tasks/:id` — 204 + 404                                        | 2      |
+| **Backend**  | `GET /health`                                                          | 1      |
+| **Frontend** | `formatDate()` — null, ISO, date-only                                  | 3      |
+| **Frontend** | `isOverdue()` — null, DONE, прошлое, будущее                           | 4      |
+| **Frontend** | `PRIORITY_LABELS`, `STATUS_LABELS` — полнота                           | 2      |
+| **Frontend** | `PRIORITY_COLORS`, `STATUS_COLORS` — цветовые классы                   | 5      |
+| **Frontend** | `<TaskCard />` — рендер, click-события, overdue-стили                  | 8      |
 
 ---
 
