@@ -232,6 +232,57 @@ npm run dev                     # http://localhost:5173
 
 ---
 
+## Тестирование
+
+Интеграционные тесты на бэкенде (Vitest + supertest, реальная БД) и unit-тесты на фронтенде (Vitest + React Testing Library).
+
+### Backend — 25 тестов (CRUD через HTTP)
+
+**Требование:** запущен PostgreSQL (Docker или локальный).
+
+```bash
+cd backend
+npm test
+```
+
+### Frontend — 22 теста (утилиты + компоненты)
+
+```bash
+cd frontend
+npm test
+```
+
+Ожидаемый результат:
+
+```
+# Backend
+✓ src/__tests__/tasks.crud.test.ts (25 tests) ~200ms
+Tests  25 passed (25)
+
+# Frontend
+✓ src/__tests__/frontend.test.tsx (22 tests) ~100ms
+Tests  22 passed (22)
+```
+
+### Что покрыто
+
+| Слой | Группа | Тестов |
+|---|---|---|
+| **Backend** | `POST /tasks` — создание, валидация | 5 |
+| **Backend** | `GET /tasks` — список, фильтры по status/priority/search | 5 |
+| **Backend** | `GET /tasks/:id` — детали, 404 | 2 |
+| **Backend** | `PATCH /tasks/:id` — title, status, priority, dueDate, null-clear, 422 | 7 |
+| **Backend** | Comments — добавление, список, валидация | 3 |
+| **Backend** | `DELETE /tasks/:id` — 204 + 404 | 2 |
+| **Backend** | `GET /health` | 1 |
+| **Frontend** | `formatDate()` — null, ISO, date-only | 3 |
+| **Frontend** | `isOverdue()` — null, DONE, прошлое, будущее | 4 |
+| **Frontend** | `PRIORITY_LABELS`, `STATUS_LABELS` — полнота | 2 |
+| **Frontend** | `PRIORITY_COLORS`, `STATUS_COLORS` — цветовые классы | 5 |
+| **Frontend** | `<TaskCard />` — рендер, click-события, overdue-стили | 8 |
+
+---
+
 ## Известные ограничения
 
 - **Нет аутентификации** — приложение однопользовательское; задачи общие.

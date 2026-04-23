@@ -189,7 +189,7 @@ export function HierarchyView({ tasks, onTaskClick, fullHeight = false }: Hierar
       )}
 
       {/* Controls */}
-      <div className="flex items-center gap-2 flex-wrap">
+      <div className="flex items-center gap-2 flex-wrap bg-white dark:bg-gray-900 rounded-xl border border-gray-200 dark:border-gray-700 px-3 py-2">
         <div className="flex items-center rounded-lg border border-gray-200 dark:border-gray-700 overflow-hidden">
           <button
             className="px-2.5 py-1.5 bg-white dark:bg-gray-800 text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors"
@@ -232,8 +232,8 @@ export function HierarchyView({ tasks, onTaskClick, fullHeight = false }: Hierar
           {t.minimap}
         </button>
 
-        <span className="text-xs text-gray-400 dark:text-gray-600 hidden sm:inline">
-          Scroll · Drag to pan
+        <span className="text-xs text-gray-400 dark:text-gray-500 hidden sm:inline">
+          {t.scrollDragHint}
         </span>
       </div>
 

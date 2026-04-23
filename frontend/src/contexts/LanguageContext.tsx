@@ -107,6 +107,7 @@ const translations = {
     zoomOut: 'Zoom out',
     resetView: 'Reset view',
     minimap: 'Minimap',
+    scrollDragHint: 'Scroll · Drag to pan',
     // Stats bar
     statsActive: 'active',
     statsDone: 'done',
@@ -206,6 +207,7 @@ const translations = {
     zoomOut: 'Отдалить',
     resetView: 'Сбросить вид',
     minimap: 'Мини-карта',
+    scrollDragHint: 'Колесо — зум · Drag — перемещение',
     // Stats bar
     statsActive: 'активных',
     statsDone: 'выполнено',

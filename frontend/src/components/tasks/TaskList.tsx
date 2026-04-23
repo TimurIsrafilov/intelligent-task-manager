@@ -46,8 +46,12 @@ export function TaskList() {
   // Lock page scroll in canvas mode so the canvas fills the viewport exactly
   useEffect(() => {
     if (viewMode === 'canvas') {
+      document.documentElement.style.overflow = 'hidden';
       document.body.style.overflow = 'hidden';
-      return () => { document.body.style.overflow = ''; };
+      return () => {
+        document.documentElement.style.overflow = '';
+        document.body.style.overflow = '';
+      };
     }
   }, [viewMode]);
 

@@ -32,7 +32,7 @@ export function errorHandler(
 export function handleValidationErrors(req: Request, res: Response, next: NextFunction): void {
   const errors = validationResult(req);
   if (!errors.isEmpty()) {
-    res.status(400).json({
+    res.status(422).json({
       error: {
         code: 'VALIDATION_ERROR',
         message: 'Invalid request data',

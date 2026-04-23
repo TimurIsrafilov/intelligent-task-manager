@@ -133,7 +133,11 @@ tasksRouter.patch(
   handleValidationErrors,
   async (req: Request, res: Response, next: NextFunction) => {
     try {
-      const task = await taskService.updateTask(req.params.id, req.body);
+      const { dueDate, ...rest } = req.body as { dueDate?: string | null; [key: string]: unknown };
+      const task = await taskService.updateTask(req.params.id, {
+        ...rest,
+        ...(dueDate !== undefined ? { dueDate: dueDate ? new Date(dueDate) : null } : {}),
+      });
       res.json({ data: task });
     } catch (err) {
       next(err);
